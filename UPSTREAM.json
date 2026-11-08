@@ -75,10 +75,11 @@
         "pr": 327,
         "subject": "add new apis (bank accounts, getListDevice, lostFocus, registerCatalog, scanURL; API_VERSION 671->685)",
         "status": "ported",
-        "note": "Ported bank account suite (supported, list, create, delete, update), device listing, URL safety scan, and focus change with thread-safe factories",
+        "note": "Ported bank account suite (supported, list, create, delete, update), device listing, URL safety scan, focus change, and registerCatalog with thread-safe factories",
         "tests": [
           "api/TestBankAccountValidation",
-          "api/TestScanURLValidation"
+          "api/TestScanURLValidation",
+          "api/TestRegisterCatalogFactory"
         ]
       },
       {

@@ -767,6 +767,14 @@ type API interface {
 	//
 	// Errors: errs.ZaloAPIError
 	ReuseAvatar(ctx context.Context, photoID string) (*api.ReuseAvatarResponse, error)
+	// RegisterCatalog enables or disables product catalog for the account.
+	//
+	// Params:
+	//   - ctx - cancel/deadline control
+	//   - enable - true to enable, false to disable
+	//
+	// Errors: errs.ZaloAPIError
+	RegisterCatalog(ctx context.Context, enable bool) (api.RegisterCatalogResponse, error)
 	// ReviewPendingMemberRequest reviews pending membership requests for a group.
 	//
 	// Params:

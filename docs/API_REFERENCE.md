@@ -149,6 +149,7 @@ Hầu hết hàm theo `apiFactory`: base = `sc.GetZpwService("<service>")` → `
 | CreateCatalog | `catalog` | `/api/prodcatalog/catalog/create` (POST) | name | {Item,Version*} |
 | UpdateCatalog | `catalog` | `/api/prodcatalog/catalog/update` (POST) | {CatalogID,CatalogName} | {Item} |
 | DeleteCatalog | `catalog` | `/api/prodcatalog/catalog/delete` (POST) | catalogID | string |
+| RegisterCatalog | `catalog` | `/api/prodcatalog/catalog/register` (POST) | enable (bool) | string | Bật/tắt catalog cho tài khoản |
 | GetCatalogList | `catalog` | `/api/prodcatalog/catalog/list` (POST) | {Limit,Page} | {items[],has_more} |
 | CreateProductCatalog | `catalog` | `/api/prodcatalog/product/create` (POST) | {CatalogID,ProductName,Price,Files[]…} | {Item} | (upload ≤5 ảnh qua UploadProductPhoto) |
 | UpdateProductCatalog | `catalog` | `/api/prodcatalog/product/update` (POST) | {ProductID,…,Files[]} | {Item} |

@@ -148,6 +148,7 @@ type endpoints struct {
 	RemoveUserFromGroup         RemoveUserFromGroupFn
 	ResetHiddenChatPIN          ResetHiddenChatPINFn
 	ReuseAvatar                 ReuseAvatarFn
+	RegisterCatalog             RegisterCatalogFn
 	ReviewPendingMemberRequest  ReviewPendingMemberRequestFn
 	SendBankCard                SendBankCardFn
 	SendCard                    SendCardFn
@@ -342,6 +343,7 @@ func (a *api) initEndpoints() error {
 		bind(a.sc, a, &a.e.RemoveUserFromGroup, removeUserFromGroupFactory),
 		bind(a.sc, a, &a.e.ResetHiddenChatPIN, resetHiddenChatPINFactory),
 		bind(a.sc, a, &a.e.ReuseAvatar, reuseAvatarFactory),
+		bind(a.sc, a, &a.e.RegisterCatalog, registerCatalogFactory),
 		bind(a.sc, a, &a.e.ReviewPendingMemberRequest, reviewPendingMemberRequestFactory),
 		bind(a.sc, a, &a.e.SendBankCard, sendBankCardFactory),
 		bind(a.sc, a, &a.e.SendCard, sendCardFactory),

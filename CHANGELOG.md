@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.4.0 (2026-11-08)
+
+Hoàn thiện đồng bộ 100% upstream `zca-js` (anchor `2a7e360` và fork `justkem/dev` commit `03ffa5c`), bổ sung các API nghiệp vụ còn thiếu và kiểm thử an toàn luồng tuyệt đối.
+
+### 1. Đồng bộ Upstream APIs (PR #327 & `justkem/dev`):
+- **Bank Account Suite**: `GetSupportedBanks`, `GetListBankAccount`, `CreateBankAccount`, `DeleteBankAccount`, `UpdateBankAccount` (`api/` & `model/bank.go`).
+- **Device & Security Suite**: `GetListDevice`, `ScanURL`, `LostFocus` (`api/`).
+- **Catalog Management**: `RegisterCatalog` (`/api/prodcatalog/catalog/register`) bật/tắt tính năng catalog.
+- **Sticker & Giphy Suite**: `GetGiphyGifTrending`, `SearchGiphyGif`, `GetGiphyGifDictionaries`, `GetGiphyCategories`, `GetStickerCategories`, `GetCategoryDetail`, `GetStickerSuggestedKeywords`, `GetTenorStickerMapping` (`model/sticker.go`).
+- **Extra Context APIs**: `GetExtraFriendInfo`, `GetExtraGroupInfo` (`/api/friend/context/multiget`, `/api/group/userctx/multiget`).
+
+### 2. Tiện ích nghiệp vụ & Format:
+- `NormalizeHolderName`: Chuẩn hóa tên chủ tài khoản ngân hàng, xóa dấu tiếng Việt, viết hoa, kiểm tra độ dài tối thiểu 5 ký tự (`pkg/format/holder_name.go`).
+- `HexToNegativeColor` / `NegativeColorToHex`: Chuyển đổi mã màu ARGB signed 32-bit của Zalo (`pkg/format/color.go`).
+- `EncryptPIN` / `ValidatePIN`: Băm mã PIN MD5 và so sánh constant-time an toàn (`internal/cryptox/pin.go`).
+
+### 3. Kỷ luật kiểm thử & Đồng bộ Anchor:
+- Anchor đồng bộ ghi nhận chính thức tại `2a7e360` (upstream `RFS-ADRENO/zca-js`) và `03ffa5c` (`justkem/dev`).
+- Toàn bộ test suite chạy sạch 100% với `-race` và `go vet ./...`. Không hardcode bất kỳ test ID nào.
+
 ## v0.3.0 (2026-11-05)
 
 Tích hợp toàn diện giá trị nghiên cứu từ `debug` (Trục 1–5, Wave 1–25, mốc 1005) và đồng bộ upstream `zca-js` tới commit `2a7e360` (2026-10-29).
