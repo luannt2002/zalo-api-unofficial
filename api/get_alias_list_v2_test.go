@@ -110,15 +110,14 @@ func TestGetAliasListV2RequestAndPagination(t *testing.T) {
 	if got := int(capturedPayloads[0]["count"].(float64)); got != 100 {
 		t.Fatalf("expected default count=100, got %d", got)
 	}
-	if got := int(capturedPayloads[0]["src"].(float64)); got != int(AliasListV2SourceDefault) {
+	if got := int(capturedPayloads[0]["src"].(float64)); got != -1 {
 		t.Fatalf("expected default src=-1, got %d", got)
 	}
 
-	// Page 2 with explicit src=NO_DATA(1), count=200 -> numeric hasMore=0 -> HasNextPage=false
+	// Page 2 with count=200 -> numeric hasMore=0 -> HasNextPage=false
 	res2, err := fn(context.Background(), GetAliasListV2Options{
 		Page:  2,
 		Count: 200,
-		Src:   AliasListV2SourceNoData,
 	})
 	if err != nil {
 		t.Fatalf("page 2 failed: %v", err)
@@ -129,8 +128,8 @@ func TestGetAliasListV2RequestAndPagination(t *testing.T) {
 	if res2.HasNextPage(200) {
 		t.Fatalf("expected HasNextPage=false when numeric hasMore=0")
 	}
-	if got := int(capturedPayloads[1]["src"].(float64)); got != int(AliasListV2SourceNoData) {
-		t.Fatalf("expected src=1, got %d", got)
+	if got := int(capturedPayloads[1]["src"].(float64)); got != -1 {
+		t.Fatalf("expected src=-1, got %d", got)
 	}
 }
 

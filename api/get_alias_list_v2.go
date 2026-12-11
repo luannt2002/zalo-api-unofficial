@@ -11,26 +11,10 @@ import (
 	"github.com/luannt2002/zalo-api-unofficial/session"
 )
 
-// AliasListV2Source identifies the trigger reason sent to /api/alias/list/v2 (cmd 12205),
-// matching Zalo Web's official alias fetch source enum.
-type AliasListV2Source int
-
-const (
-	AliasListV2SourceDefault            AliasListV2Source = -1 // Default fallback when unset
-	AliasListV2SourceNoData             AliasListV2Source = 1  // NO_DATA
-	AliasListV2SourceVersionChanged     AliasListV2Source = 2  // VERSION_CHANGED
-	AliasListV2SourceWarningCtrlPolling AliasListV2Source = 3  // WARNING_CTRL_POLLING
-	AliasListV2SourceUpdateSignal       AliasListV2Source = 4  // UPDATE_SIGNAL
-	AliasListV2SourcePeriodicSync       AliasListV2Source = 5  // PERIODIC_SYNC
-	AliasListV2SourceLastError          AliasListV2Source = 6  // LAST_ERROR
-	AliasListV2SourceLogin              AliasListV2Source = 7  // LOGIN
-)
-
 type (
 	GetAliasListV2Options struct {
-		Page  int               // 1-based page number (default: 1)
-		Count int               // Items per page (default: 100)
-		Src   AliasListV2Source // Sync trigger source (default: AliasListV2SourceDefault = -1)
+		Page  int // 1-based page number (default: 1)
+		Count int // Items per page (default: 100)
 	}
 
 	GetAliasListV2Response struct {
@@ -103,14 +87,11 @@ var getAliasListV2Factory = apiFactory[*GetAliasListV2Response, GetAliasListV2Fn
 			if options.Page <= 0 {
 				options.Page = 1
 			}
-			if options.Src == 0 {
-				options.Src = AliasListV2SourceDefault
-			}
 
 			payload := map[string]any{
 				"page":  options.Page,
 				"count": options.Count,
-				"src":   int(options.Src),
+				"src":   -1,
 				"imei":  sc.IMEI(),
 			}
 
