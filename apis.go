@@ -321,6 +321,14 @@ type API interface {
 	//
 	// Errors: errs.ZaloAPIError
 	GetAliasList(ctx context.Context, options model.OffsetPaginationOptions) (*api.GetAliasListResponse, error)
+	// GetAliasListV2 retrieves the alias list via Zalo Web's v2 endpoint (/api/alias/list/v2, cmd 12205).
+	//
+	// Params:
+	//   - ctx - cancel/deadline control
+	//   - options - pagination and sync source options (default Page:1, Count:100, Src:-1)
+	//
+	// Errors: errs.ZaloAPIError
+	GetAliasListV2(ctx context.Context, options api.GetAliasListV2Options) (*api.GetAliasListV2Response, error)
 	// GetAllFriends retrieves all friends.
 	//
 	// Params:
