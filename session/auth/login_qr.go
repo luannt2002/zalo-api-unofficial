@@ -190,7 +190,7 @@ func runQRAttempt(ctx context.Context, sc session.MutableContext, config qrAttem
 
 	scanResult, err := waitingScan(ctx, sc, ver, qrData.Code)
 	if err != nil {
-		return nil, stopTimeout, errs.NewZCA("Cannot get scan result", "auth.LoginQR")
+		return nil, stopTimeout, errs.WrapZCA("Cannot get scan result", "auth.LoginQR", err)
 	}
 
 	if cb != nil {
@@ -481,18 +481,24 @@ func waitingScan(
 	h.Set("Referer", "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F")
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 
-	form := httpx.BuildFormBody(map[string]string{
+	formFields := map[string]string{
 		"v":        ver,
 		"code":     code,
 		"continue": "https://zalo.me/pc",
-	})
+	}
 
-	opts := &httpx.RequestOptions{Method: http.MethodPost, Headers: h, Body: form}
 	for {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
 
+		// Rebuild the form body reader on every poll iteration; reusing an
+		// io.Reader across retries sends an empty body after the first POST.
+		opts := &httpx.RequestOptions{
+			Method:  http.MethodPost,
+			Headers: h,
+			Body:    httpx.BuildFormBody(formFields),
+		}
 		body, err := pollQRWaiting[QRScannedData](ctx, sc, "https://id.zalo.me/account/authen/qr/waiting-scan", opts)
 		if err != nil {
 			return nil, err
@@ -566,20 +572,26 @@ func waitingConfirm(
 	h.Set("Referer", "https://id.zalo.me/account?continue=https%3A%2F%2Fchat.zalo.me%2F")
 	h.Set("Referrer-Policy", "strict-origin-when-cross-origin")
 
-	form := httpx.BuildFormBody(map[string]string{
+	formFields := map[string]string{
 		"v":        ver,
 		"code":     code,
 		"gToken":   "",
 		"gAction":  "CONFIRM_QR",
 		"continue": "https://zalo.me/pc",
-	})
+	}
 
-	opts := &httpx.RequestOptions{Method: http.MethodPost, Headers: h, Body: form}
 	for {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
 
+		// Rebuild the form body reader on every poll iteration; reusing an
+		// io.Reader across retries sends an empty body after the first POST.
+		opts := &httpx.RequestOptions{
+			Method:  http.MethodPost,
+			Headers: h,
+			Body:    httpx.BuildFormBody(formFields),
+		}
 		body, err := pollQRWaiting[struct{}](ctx, sc, "https://id.zalo.me/account/authen/qr/waiting-confirm", opts)
 		if err != nil {
 			return nil, err
@@ -596,7 +608,7 @@ func waitingConfirm(
 		}
 
 		if body.ErrorCode != 0 {
-			return nil, errs.NewZCA(fmt.Sprintf("waiting-scan returned error code %d", body.ErrorCode), "auth.waitingScan")
+			return nil, errs.NewZCA(fmt.Sprintf("waiting-confirm returned error code %d", body.ErrorCode), "auth.waitingConfirm")
 		}
 
 		return body, nil
