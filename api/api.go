@@ -96,6 +96,7 @@ type endpoints struct {
 	GetAccountInfo              GetAccountInfoFn
 	GetAliasList                GetAliasListFn
 	GetAliasListV2              GetAliasListV2Fn
+	GetPhonebookV2              GetPhonebookV2Fn
 	GetAllFriends               GetAllFriendsFn
 	GetAllGroups                GetAllGroupsFn
 	GetAutoDeleteChat           GetAutoDeleteChatFn
@@ -292,6 +293,7 @@ func (a *api) initEndpoints() error {
 		bind(a.sc, a, &a.e.GetAccountInfo, getAccountInfoFactory),
 		bind(a.sc, a, &a.e.GetAliasList, getAliasListFactory),
 		bind(a.sc, a, &a.e.GetAliasListV2, getAliasListV2Factory),
+		bind(a.sc, a, &a.e.GetPhonebookV2, getPhonebookV2Factory),
 		bind(a.sc, a, &a.e.GetAllFriends, getAllFriendsFactory),
 		bind(a.sc, a, &a.e.GetAllGroups, getAllGroupsFactory),
 		bind(a.sc, a, &a.e.GetAutoDeleteChat, getAutoDeleteChatFactory),

@@ -329,6 +329,14 @@ type API interface {
 	//
 	// Errors: errs.ZaloAPIError
 	GetAliasListV2(ctx context.Context, options api.GetAliasListV2Options) (*api.GetAliasListV2Response, error)
+	// GetPhonebookV2 retrieves synced phonebook contact names via /api/social/friend/phonebook/v2 (cmd 12428).
+	//
+	// Params:
+	//   - ctx - cancel/deadline control
+	//   - options - phonebook version (0 for full fetch) and optional trigger src
+	//
+	// Errors: errs.ZaloAPIError
+	GetPhonebookV2(ctx context.Context, options api.GetPhonebookV2Options) (*api.GetPhonebookV2Response, error)
 	// GetAllFriends retrieves all friends.
 	//
 	// Params:
